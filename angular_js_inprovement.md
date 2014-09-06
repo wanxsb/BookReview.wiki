@@ -18,6 +18,6 @@ angularjs在面对大型项目的时候，性能方面的挑战是一个不得�
 
 出现在Dom中的filter在渲染过程中会至少被调用2次，将其移至service或controller，而且使用$filter移植的过程也非常简单。
 
-对于filter条件易变的情况，可以采用缓存的方式而非每次$filter。比如点单宝(http://www.diandanbao.com)里面的产品分类，用户极易在不同的产品分类切换，可以采用缓存每个分类下的产品，而不是使用filter
+对于filter条件易变的情况，可以采用缓存的方式而非每次$filter。比如点单宝(http://www.diandanbao.com) 里面的产品分类，用户极易在不同的产品分类切换，可以采用缓存每个分类下的产品，而不是使用filter
 
 
