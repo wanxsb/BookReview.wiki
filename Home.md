@@ -1,3 +1,3 @@
 Welcome to the BookReview wiki!
 
-[wiki:angular_js_inprovement]Angularjs improvement
+[Angularjs improvement](angular_js_inprovement)
