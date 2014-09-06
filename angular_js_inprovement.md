@@ -26,3 +26,8 @@ angularjs在面对大型项目的时候，性能方面的挑战是一个不得�
 
     <li ng-repeat="item in filteredItems()"> //错误
     <li ng-repeat="item in items"> //正确
+
+5、对于一些显示概率不高的信息，请使用ng-if取代ng-show
+
+ng-show的优势是由ng-hide与ng-show进行批量切换时相对ng-if成本小，可是在渲染ng-repeat时还是要渲染所有元素的，所以初次渲染时ng-if可以避免渲染无谓的元素，但在状态切换成显示时，ng-if则要做更多的创建和销毁工作。所以根据自己的实际情况进行选择。
+
