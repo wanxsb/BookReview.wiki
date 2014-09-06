@@ -20,4 +20,9 @@ angularjs在面对大型项目的时候，性能方面的挑战是一个不得�
 
 对于filter条件易变的情况，可以采用缓存的方式而非每次$filter。比如点单宝(http://www.diandanbao.com) 里面的产品分类，用户极易在不同的产品分类切换，可以采用缓存每个分类下的产品，而不是使用filter
 
+4、不要在dom中使用方法调用
 
+在dom中出现的方法调用会在每个$digest过程中都被调用一次，明显的降低性能。例如：
+
+    <li ng-repeat="item in filteredItems()"> // Bad idea, since very often evaluated.
+    <li ng-repeat="item in items"> // Way to go! 
