@@ -5,6 +5,11 @@ angularjs在面对大型项目的时候，性能方面的挑战是一个不得�
 
 
 1、有选择的使用Bindonce
+
 通常我们会使用ng-repeat来渲染数组型数据，但对于那些静态的、不会发生变动的数据，ng-repeat的方式会导致无谓的数据绑定，这种情况下我们可以使用Bindonce
 
 参见：https://github.com/Pasvaz/bindonce
+
+2、延迟$digest过程
+
+对于可能的频繁$digest过程，想办法降低$digest的频率，过高的$digest频率用户并不一定能够感知。例如，游戏中可能每秒接受到数十次服务器消息，可以将这些消息的渲染过程进行累积，每500毫秒渲染一次
