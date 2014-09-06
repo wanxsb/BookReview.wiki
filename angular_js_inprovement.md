@@ -13,3 +13,11 @@ angularjs在面对大型项目的时候，性能方面的挑战是一个不得�
 2、延迟$digest过程
 
 对于可能的频繁$digest过程，想办法降低$digest的频率，过高的$digest频率用户并不一定能够感知。例如，游戏中可能每秒接受到数十次服务器消息，可以将这些消息的渲染过程进行累积，每500毫秒渲染一次
+
+3、将filter过程从页面端移至controller或service
+
+出现在Dom中的filter在渲染过程中会至少被调用2次，将其移至service或controller，而且使用$filter移植的过程也非常简单。
+
+对于filter条件易变的情况，可以采用缓存的方式而非每次$filter。比如点单宝(http://www.diandanbao.com)里面的产品分类，用户极易在不同的产品分类切换，可以采用缓存每个分类下的产品，而不是使用filter
+
+
