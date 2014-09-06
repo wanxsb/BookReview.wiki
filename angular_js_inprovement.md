@@ -24,5 +24,5 @@ angularjs在面对大型项目的时候，性能方面的挑战是一个不得�
 
 在dom中出现的方法调用会在每个$digest过程中都被调用一次，明显的降低性能。例如：
 
-    <li ng-repeat="item in filteredItems()"> // Bad idea, since very often evaluated.
-    <li ng-repeat="item in items"> // Way to go! 
+    <li ng-repeat="item in filteredItems()"> //错误
+    <li ng-repeat="item in items"> //正确
